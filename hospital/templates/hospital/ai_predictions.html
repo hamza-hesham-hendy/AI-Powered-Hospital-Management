@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block page_title %}AI Diagnostics Insights{% endblock %}
+
+{% block content %}
+
+<div class="section-header">
+    <h2>AI Prediction History</h2>
+</div>
+
+<div class="card-container">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Predicted Diagnosis</th>
+                    <th>Confidence</th>
+                    <th>Model Version</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prediction in predictions %}
+                <tr>
+                    <td>
+                        <div style="font-weight: 600;">{{ prediction.appointment.patient.name }}</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Dr. {{ prediction.appointment.doctor.name }}</div>
+                    </td>
+                    <td style="font-weight: 500; color: var(--primary);">{{ prediction.predicted_diagnosis }}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; min-width: 60px;">
+                                <div style="height: 100%; width: {% widthratio prediction.confidence_score 1 100 %}%; 
+                                    background: {% if prediction.confidence_score > 0.8 %}var(--success){% elif prediction.confidence_score > 0.5 %}var(--warning){% else %}var(--danger){% endif %};">
+                                </div>
+                            </div>
+                            <span style="font-weight: 600; font-size: 12px;">{{ prediction.confidence_score|floatformat:2 }}</span>
+                        </div>
+                    </td>
+                    <td><span class="badge" style="background: #f1f5f9; color: var(--secondary);">{{ prediction.model_version }}</span></td>
+                    <td>
+                        {% if prediction.status == 'SUCCESS' %}
+                        <span class="badge badge-success">Success</span>
+                        {% else %}
+                        <span class="badge badge-danger">Failed</span>
+                        {% endif %}
+                    </td>
+                    <td style="font-size: 12px; color: var(--text-muted);">{{ prediction.created_at|timesince }} ago</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                        No AI predictions available yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

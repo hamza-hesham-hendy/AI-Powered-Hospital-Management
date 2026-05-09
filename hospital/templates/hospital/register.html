@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Register{% endblock %}
+{% block page_title %}Create Account{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+  <h2 class="form-title">Create Account</h2>
+  <form method="post" class="auth-form" id="register-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary" id="submit-btn">Register</button>
+  </form>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', function() {
+        var btn = document.getElementById('submit-btn');
+        setTimeout(function() {
+            btn.disabled = true;
+            btn.innerHTML = 'Registering...';
+        }, 0);
+    });
+  </script>
+  <p style="margin-top: 16px; font-size: 14px; color: var(--text-muted);">
+    Already have an account? <a href="{% url 'login' %}">Login here</a>
+  </p>
+</div>
+{% endblock %}

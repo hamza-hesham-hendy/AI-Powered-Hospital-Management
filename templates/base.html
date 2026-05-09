@@ -1,0 +1,135 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hospital Management System{% endblock %}</title>
+    <meta name="description" content="Premium AI‑Powered Hospital Management System">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-hospital-user"></i>
+            <h2>MedCare AI</h2>
+        </div>
+
+        <nav class="nav-links">
+            <div class="nav-item">
+                <a href="{% url 'prompt_dashboard' %}" class="nav-link {% if 'prompt-dashboard' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>AI Chatbot</span>
+                </a>
+            </div>
+            {% if user.is_authenticated %}
+            <div class="nav-item">
+                <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                    <i class="fa-solid fa-gauge"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{% url 'departments' %}" class="nav-link {% if 'departments' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-building-user"></i>
+                    <span>Departments</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{% url 'doctors' %}" class="nav-link {% if 'doctors' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>Doctors</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{% url 'patients' %}" class="nav-link {% if 'patients' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-bed-pulse"></i>
+                    <span>Patients</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{% url 'appointments' %}" class="nav-link {% if 'appointments' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{% url 'ai_predictions' %}" class="nav-link {% if 'ai_predictions' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>AI Predictions</span>
+                </a>
+            </div>
+            {% endif %}
+        </nav>
+
+        <!-- Auth links at the bottom of the sidebar -->
+        <div class="sidebar-footer">
+            {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="nav-link" style="background: none; border: none; width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}" class="nav-link">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>Login</span>
+            </a>
+            <a href="{% url 'register' %}" class="nav-link">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Register</span>
+            </a>
+            {% endif %}
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <h1>{% block page_title %}Hospital Overview{% endblock %}</h1>
+            <div class="user-profile">
+                <div class="user-info">
+                    {% if user.is_authenticated %}
+                    <span class="user-name">{{ user.username }}</span>
+                    <span class="user-role">
+                        {% if user.is_superuser %}Administrator{% else %}Staff{% endif %}
+                    </span>
+                    {% else %}
+                    <span class="user-name">Guest</span>
+                    <span class="user-role">Not logged in</span>
+                    {% endif %}
+                </div>
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

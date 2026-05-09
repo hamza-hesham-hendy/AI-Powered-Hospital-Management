@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block page_title %}Prompt Dashboard{% endblock %}
+{% block content %}
+<div class="chart-card">
+    <h3>Chat with Gemini</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="badge badge-success" style="padding: 10px 20px; border: none; cursor: pointer; margin-top: 10px; font-weight: bold;">Submit Prompt</button>
+    </form>
+</div>
+
+<div class="charts-grid" style="margin-top: 24px;">
+    <div class="chart-card" style="grid-column: 1 / -1;">
+        <h3>Recent AI Conversations</h3>
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
+            {% for prompt in prompts %}
+                {% for response in prompt.responses.all %}
+                <div style="background: #f8fafc; border-radius: 8px; padding: 16px; border: 1px solid #e2e8f0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: var(--text-muted);">
+                        <span><i class="fa-solid fa-user"></i> You</span>
+                        <span>{{ prompt.created_at|date:"M d, h:i A" }}</span>
+                    </div>
+                    <p style="font-weight: 500; margin-bottom: 12px; color: #1e293b; font-family: inherit;">{{ prompt.text }}</p>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; color: var(--primary);">
+                        <span><i class="fa-solid fa-robot"></i> Gemini 2.5</span>
+                        <span><span class="badge badge-info">{{ response.token_counts }} tokens</span></span>
+                    </div>
+                    <p style="color: #334155; line-height: 1.6; font-size: 14px; font-family: inherit;">{{ response.generated_text }}</p>
+                </div>
+                {% endfor %}
+            {% empty %}
+                <p style="text-align: center; color: var(--text-muted); padding: 20px;">No prompts yet. Start chatting above!</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

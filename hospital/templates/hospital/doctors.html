@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Doctors Management{% endblock %}
+
+{% block content %}
+
+<div class="section-header">
+    <h2>Medical Staff</h2>
+    <a href="{% url 'add_doctor' %}" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i> Add New Doctor
+    </a>
+</div>
+
+<div class="card-container">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Doctor Name</th>
+                    <th>Specialty</th>
+                    <th>Department</th>
+                    <th>Joined At</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td style="font-weight: 600;">Dr. {{ doctor.name }}</td>
+                    <td>{{ doctor.specialty }}</td>
+                    <td>{{ doctor.department.name|default:"General" }}</td>
+                    <td>{{ doctor.joined_at|date:"M d, Y"|default:"New Staff" }}</td>
+                    <td>
+                        {% if doctor.appt_count > 0 %}
+                        <span class="badge badge-success">Active</span>
+                        {% else %}
+                        <span class="badge badge-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                        No doctors found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
